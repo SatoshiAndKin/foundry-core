@@ -9,7 +9,7 @@ updates:
       timezone: UTC
     cooldown:
       # Buffer the scanner's seven-day minimum: Dependabot reads date-only tag metadata.
-      default-days: 8
+      default-days: 3
     groups:
       ci-weekly:
         patterns:
@@ -24,7 +24,7 @@ updates:
       time: "09:00"
       timezone: UTC
     cooldown:
-      default-days: 7
+      default-days: 3
     open-pull-requests-limit: 5
     groups:
       cargo-weekly:
@@ -38,7 +38,7 @@ updates:
       time: "09:00"
       timezone: UTC
     cooldown:
-      default-days: 7
+      default-days: 3
     commit-message:
       prefix: chore(deps)
     open-pull-requests-limit: 1
