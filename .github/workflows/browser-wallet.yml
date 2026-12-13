@@ -3,12 +3,6 @@ name: Browser wallet / Validate
 permissions: {}
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/browser-wallet.yml
-      - crates/wallets/src/wallet_browser/app/assets/**
-      - crates/wallets/src/wallet_browser/app/src/**
   pull_request:
     paths:
       - .github/workflows/browser-wallet.yml
