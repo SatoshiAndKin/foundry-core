@@ -70,10 +70,8 @@ jobs:
   # framework autolinking), which `cargo check`/`clippy` never exercise, while
   # the x86_64 binaries simply aren't executed on the arm64 runners.
   #
-  # The oldest leg pins the documented toolchain floor (Xcode 15.0.1,
-  # Swift 5.9 — see `MIN_SWIFT` in crates/wallets/build.rs).
-  # If the runner image drops that Xcode, the pin step fails loudly so the
-  # floor is re-evaluated instead of silently sliding forward.
+  # Pin the oldest available hosted toolchain. The retired macOS 14 image
+  # supplied Xcode 15.0.1. The build script still enforces Swift 5.9 or newer.
   touch-id-link:
     runs-on: ${{ matrix.toolchain.os }}
     timeout-minutes: 30
@@ -87,7 +85,7 @@ jobs:
       matrix:
         target: ["x86_64-apple-darwin", "aarch64-apple-darwin"]
         toolchain:
-          - { xcode: "15.0.1", os: "macos-14" }
+          - { xcode: "16.4", os: "macos-15" }
           - { xcode: "latest", os: "macos-latest" }
     steps:
       - name: Secure runner
@@ -95,12 +93,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: pin oldest supported Xcode
+      - name: pin oldest hosted Xcode
         if: matrix.toolchain.xcode != 'latest'
         run: |
           app="/Applications/Xcode_${{ matrix.toolchain.xcode }}.app"
           if [ ! -d "$app" ]; then
-            echo "::error::runner image no longer ships Xcode ${{ matrix.toolchain.xcode }}; re-evaluate the documented touch-id toolchain floor (MIN_SWIFT in crates/wallets/build.rs)"
+            echo "::error::runner image no longer ships Xcode ${{ matrix.toolchain.xcode }}; check the pinned Touch ID build image"
             exit 1
           fi
           echo "DEVELOPER_DIR=$app/Contents/Developer" >> "$GITHUB_ENV"
